@@ -130,6 +130,27 @@
       })();
     </script>
     <script>
+      // Every Give link lands here, so take people straight to the form.
+      // Waits a beat so the page settles, and backs off if they start scrolling first.
+      (function () {
+        var box = document.getElementById('give');
+        if (!box || (location.hash && location.hash !== '#give')) return;
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        var moved = false, stop = function () { moved = true; };
+        ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, stop, { once: true, passive: true }); });
+        function go() {
+          setTimeout(function () {
+            if (moved) return;
+            var card = box.querySelector('.gform') || box;
+            var y = card.getBoundingClientRect().top + scrollY - 16;
+            var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+            scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
+          }, 500);
+        }
+        if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+      })();
+    </script>
+    <script>
       // Rings fill and numbers count up when the page opens.
       (function () {
         var g = document.querySelector('.gring');
