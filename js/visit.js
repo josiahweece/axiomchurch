@@ -15,6 +15,8 @@
   var XT = { '15:00': '3:00 PM', '16:30': '4:30 PM' };
   var track = function (name, p) { try { window.gtag && gtag('event', name, p || {}); } catch (e) {} };
 
+  // Sundays with no service. Add a date here (YYYY-MM-DD) and it drops off the list.
+  var NO_SERVICE = ['2026-12-27'];
   // Next four Sundays in Leander time. This Sunday counts until 10am.
   function sundays() {
     var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }));
@@ -23,9 +25,10 @@
     if (add === 0 && now.getHours() >= 10) add = 7;
     d.setDate(d.getDate() + add);
     var out = [];
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; out.length < 4 && i < 12; i++) {
       var x = new Date(d); x.setDate(d.getDate() + i * 7);
       var ymd = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+      if (NO_SERVICE.indexOf(ymd) !== -1) continue;
       var label = x.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       var tag = i === 0 ? (add === 0 ? 'Today' : (add < 7 ? 'This Sunday' : 'Next Sunday')) : i === 1 && add < 7 ? 'Next Sunday' : '';
       out.push({ ymd: ymd, label: label, tag: tag });
