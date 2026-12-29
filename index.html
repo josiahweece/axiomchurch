@@ -63,8 +63,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" /></noscript>
-    <link rel="preload" as="image" href="assets/images/h1-p.jpg" media="(max-width: 859px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="assets/images/h1-d.jpg" media="(min-width: 860px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/images/h1-p.webp" type="image/webp" media="(max-width: 859px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/images/h1-d.webp" type="image/webp" media="(min-width: 860px)" fetchpriority="high" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="canonical" href="https://www.axiomchurch.com/" />
     <meta property="og:url" content="https://www.axiomchurch.com/" />
@@ -221,7 +221,7 @@
       <section class="truth">
         <img
           class="truth-img"
-          src="assets/images/provider.jpg" srcset="assets/images/provider-700.jpg 700w, assets/images/provider.jpg 1200w" sizes="(min-width: 860px) 50vw, 100vw"
+          data-src="assets/images/provider.jpg" data-srcset="assets/images/provider-700.jpg 700w, assets/images/provider.jpg 1200w" sizes="(min-width: 860px) 50vw, 100vw"
           loading="lazy"
           decoding="async"
           alt="A man standing in the hallway before a service"
@@ -234,7 +234,7 @@
         </div>
       </section>
 
-      <section class="band">
+      <section class="band" data-bg>
         <div class="band-in wrap">
           <span>Show up.</span><span>Find a seat.</span><span>Try it out.</span>
         </div>
@@ -243,8 +243,8 @@
       <section class="guide">
         <div class="guide-in wrap">
           <div class="guide-faces" aria-hidden="true">
-            <img src="assets/images/pastor.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
-            <img src="assets/images/jessica.jpg" alt="" width="500" height="723" loading="lazy" decoding="async" />
+            <img data-src="assets/images/pastor.jpg" alt="" width="500" height="750" loading="lazy" decoding="async" />
+            <img data-src="assets/images/jessica.jpg" alt="" width="500" height="723" loading="lazy" decoding="async" />
           </div>
           <div class="guide-copy">
             <p class="eyebrow">Why we started</p>
@@ -262,7 +262,7 @@
         <div class="kids-grid">
           <img
             class="kids-img"
-            src="assets/images/kids-walk.jpg" srcset="assets/images/kids-walk-700.jpg 700w, assets/images/kids-walk.jpg 1200w" sizes="(min-width: 860px) 50vw, 100vw"
+            data-src="assets/images/kids-walk.jpg" data-srcset="assets/images/kids-walk-700.jpg 700w, assets/images/kids-walk.jpg 1200w" sizes="(min-width: 860px) 50vw, 100vw"
           loading="lazy"
           decoding="async"
             alt="A mom and her son walking toward the kids area"
@@ -548,6 +548,23 @@
           });
           ul.appendChild(keep);
         }).catch(function () {});
+      })();
+    </script>
+    <script>
+      // Photos further down wait until the top photo has loaded, so on a phone
+      // the first screen gets the whole connection. They load right after.
+      (function () {
+        function swap() {
+          document.querySelectorAll('img[data-src]').forEach(function (i) {
+            if (i.dataset.srcset) i.srcset = i.dataset.srcset;
+            i.src = i.dataset.src;
+            i.removeAttribute('data-src');
+          });
+          document.querySelectorAll('[data-bg]').forEach(function (e) { e.classList.add('bg-on'); });
+        }
+        if (document.readyState === 'complete') swap();
+        else addEventListener('load', swap, { once: true });
+        setTimeout(swap, 4000);
       })();
     </script>
   </body>

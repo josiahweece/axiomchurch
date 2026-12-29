@@ -1000,11 +1000,11 @@ h1 {
   opacity: 1;
 }
 .home .hero .s1 {
-  --img: url("../assets/images/h1-p.jpg");
+  --img: image-set(url("../assets/images/h1-p.webp") type("image/webp"), url("../assets/images/h1-p.jpg") type("image/jpeg"));
 }
 @media (min-width: 860px) {
   .home .hero .s1 {
-    --img: url("../assets/images/h1-d.jpg");
+    --img: image-set(url("../assets/images/h1-d.webp") type("image/webp"), url("../assets/images/h1-d.jpg") type("image/jpeg"));
   }
 }
 .home .hero::after {
@@ -1221,7 +1221,7 @@ h1 {
 .home .band {
   position: relative;
   overflow: hidden;
-  background: var(--ink-deep) url("../assets/images/band.jpg") center 42% / cover no-repeat;
+  background: var(--ink-deep) center 42% / cover no-repeat;
   color: var(--paper);
   padding-block: clamp(76px, 13vw, 150px);
 }
@@ -3306,3 +3306,8 @@ h1 {
 .rootedpage .bfaq .more .textlink{color:#fff;text-decoration-color:#fff}
 .rootedpage .bfaq .qa summary:focus-visible,.rootedpage .allq>summary:focus-visible{outline-color:#fff}
 .rootedpage .rnext{margin:16px 0 0;font-size:.95rem;color:var(--on-dark-soft)}
+
+/* The band photo is added after the page loads (see the script at the end of index.html). */
+.home .band.bg-on {
+  background-image: url("../assets/images/band.jpg");
+}

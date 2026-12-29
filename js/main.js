@@ -1,5 +1,5 @@
 (()=>{
- document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="css/slideshow.css">');
+ 
  const page=location.pathname.split('/').pop()||'index.html',mark='<span class="logo-image"><img src="assets/images/axiom-logo-dark.png" alt="Axiom Church logo"></span>';
  // Grouped nav. TODO: #rally-point, #baptism and #serve get Planning Center URLs; #rooted destination is undecided.
  // Need Help? (https://axiomcares.netlify.app) is hidden for now: add it back after Need Prayer? here and in the footer.
